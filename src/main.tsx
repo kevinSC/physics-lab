@@ -61,7 +61,7 @@ function Plot({ shot, time, kind }: PlotProps) {
   </section>
 }
 
-function App() {
+export function App() {
   const [speed, setSpeed] = useState(25)
   const [angle, setAngle] = useState(45)
   const [time, setTime] = useState(0)
@@ -102,7 +102,7 @@ function App() {
   return <>
     <header><span className="logo">∿</span> Physics Lab</header>
     <main>
-      <div className="intro"><h1>Tiro parabólico</h1><p>Variá la velocidad y el ángulo para explorar el vuelo sin resistencia del aire.</p></div>
+      <div className="intro"><h1>Tiro parabólico</h1><p>Cambia la velocidad inicial y el ángulo para explorar el vuelo sin resistencia del aire.</p></div>
       <div className="experiment">
         <aside>
           <div className="row"><h2>Lanzamiento</h2><button className="reset" onClick={() => { setSpeed(25); setAngle(45); seek(0) }}>Restablecer</button></div>
@@ -131,9 +131,9 @@ function App() {
         <Plot kind="height" shot={shot} time={time} />
         <Plot kind="velocity" shot={shot} time={time} />
       </div>
-      <p>Probá 30° y 60° con la misma velocidad. ¿Qué cambia si el alcance es igual? Compará las escalas de los ejes.</p>
+      <p>Prueba con 30° y 60° a la misma velocidad. Si el alcance es igual, ¿qué cambia? Compara las escalas de los ejes.</p>
     </main>
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+if (!import.meta.env.SSR) createRoot(document.getElementById('root')!).render(<App />)

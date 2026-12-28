@@ -6,14 +6,14 @@ function near(actual, expected) {
   assert.ok(Math.abs(actual - expected) < 1e-8, `${actual} ≠ ${expected}`)
 }
 
-test('45°: alcance, altura y tiempo analíticos', () => {
+test('matches the analytical range, height and duration at 45°', () => {
   const shot = launch(20, 45)
   near(shot.range, 400 / 9.81)
   near(shot.height, 100 / 9.81)
   near(shot.duration, 20 * Math.SQRT2 / 9.81)
 })
 
-test('simetría, vértice e impacto en los extremos de los controles', () => {
+test('preserves symmetry, peak height and impact at the slider limits', () => {
   for (const v of [5, 50]) for (const a of [5, 85]) {
     const { duration, height, range, at } = launch(v, a)
     near(at(0).y, 0)
@@ -26,7 +26,7 @@ test('simetría, vértice e impacto en los extremos de los controles', () => {
   }
 })
 
-test('ángulos complementarios comparten alcance, pero no altura', () => {
+test('complementary angles have the same range but different peak heights', () => {
   near(launch(25, 30).range, launch(25, 60).range)
   assert.ok(launch(25, 60).height > launch(25, 30).height)
 })

@@ -1,28 +1,47 @@
 # Physics Lab
 
-Simulador de tiro parabólico con React, TypeScript y Vite. Variá la velocidad inicial y el ángulo para comparar el alcance, la altura máxima y el tiempo de vuelo.
+Explore projectile motion by changing the launch speed and angle. The
+trajectory, height and vertical velocity plots share a single playhead.
 
-## Ejecutar localmente
+## Run locally
 
-Con Node.js 22.23 y npm, desde la raíz del proyecto:
+Use Node.js 22.13+ (22.x) and npm 10 on Linux x64 with glibc.
+Add `--offline` to `npm ci` only if the packages are cached.
 
 ```sh
-npm ci --offline --ignore-scripts --no-audit --no-fund
+npm ci --ignore-scripts --no-audit --no-fund
 npm test
 npm run build
 npm run preview
 ```
 
-La instalación sin red requiere las dependencias en la caché local de npm. Si ya están instaladas, omití `npm ci`. El build comprueba los tipos y genera el sitio estático en `dist/`. Abrí **http://127.0.0.1:5176/**. Para detener la vista previa, usá Ctrl+C.
+Open http://127.0.0.1:5176/. Stop the preview with Ctrl+C.
 
-## Comprobar el experimento
+## Check the experiment
 
-1. Con 25 m/s y 45°, verificá un alcance de **63,71 m**, una altura máxima de **15,93 m** y un vuelo de **3,60 s**.
-2. Pulsá **Lanzar** y luego **Pausar**. Mové la barra de tiempo: los tres gráficos deben seguir el mismo instante. A mitad del vuelo, la velocidad vertical es cero.
-3. Compará 30° y 60° a igual velocidad: el alcance coincide, pero el segundo tiro sube más. Cambiar un parámetro vuelve al instante inicial. Cada eje ajusta su escala de forma independiente.
+1. At 25 m/s and 45°, expect a range of **63.71 m**, a peak height of
+   **15.93 m** and a flight time of **3.60 s**. The UI uses decimal commas.
+2. Launch, pause and move the time slider. At mid-flight, vertical velocity
+   should be zero. Each chart scales its axes independently.
+3. Compare 30° and 60° at the same speed. Both launches travel the same
+   horizontal distance, but the second goes higher. A parameter change resets time.
 
-Usá Tab para recorrer controles, flechas para ajustar barras, Inicio/Fin para saltar a los extremos y Espacio para activar botones.
+Use Tab to move between controls, arrow keys to adjust sliders, Home and End
+to reach their limits, and Space to activate a button.
 
-## Modelo
+## Model
 
-`src/physics.ts` supone gravedad constante (9,81 m/s²), sin rozamiento y con salida y llegada al mismo nivel. La posición horizontal es `x = v₀ cos(θ) t` y la altura es `y = v₀ sen(θ) t − gt²/2`. `tests/physics.test.mjs` comprueba resultados analíticos, extremos, simetría e impacto.
+`src/physics.ts` assumes constant gravity (9.81 m/s²), no air resistance
+and equal launch and landing heights. The equations are
+`x = v₀ cos(θ) t` and `y = v₀ sin(θ) t − gt²/2`. The tests check analytical
+results, slider limits, symmetry, impact and the initial Spanish instructions.
+
+## Deploy from GitHub
+
+Connect `physics-lab` to [Amplify Hosting](https://docs.aws.amazon.com/amplify/latest/userguide/setting-up-GitHub-access.html).
+Grant the GitHub App access only to the selected repository, choose `main`,
+use the repository root and an Amazon Linux 2023 image with Node.js 22.13+ (22.x).
+Keep automatic builds enabled and choose **Save and deploy** for the first build.
+
+After setup, each push to `main` runs `amplify.yml`: a clean install, the test suite
+and a production build. Only `dist/` is published. Check the build status and commit in Amplify.

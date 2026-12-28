@@ -1,6 +1,6 @@
 export const g = 9.81
 
-// Lanzamiento y caída a la misma altura, sin resistencia del aire.
+// Launch and landing are at the same height, with no air resistance.
 export function launch(speed: number, degrees: number) {
   const angle = degrees * Math.PI / 180
   const vx = speed * Math.cos(angle)
